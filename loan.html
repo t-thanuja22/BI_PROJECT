@@ -1,0 +1,133 @@
+<!DOCTYPE html> 
+<html> 
+<head> 
+<title>Loan Prediction System</title> 
+<style> 
+body{ 
+font-family: Arial; 
+background: #a8d0e6; 
+text-align: center; 
+}  
+.container{ 
+width: 350px; 
+margin: 40px auto; 
+background: #f0f0f0; 
+padding: 20px; 
+border-radius: 10px; 
+} 
+input, select{ 
+width: 90%; 
+padding: 10px; 
+margin: 8px; 
+} 
+button{ 
+width: 95%; 
+padding: 12px; 
+background: #007bff; 
+color: white; 
+border: none; 
+cursor: pointer; 
+} 
+#result{ 
+margin-top: 15px; 
+font-weight: bold; 
+} 
+/* Progress Bar */ 
+.bar-bg{ 
+width: 100%; 
+height: 20px; 
+background: #ddd; 
+margin-top: 10px; 
+} 
+.bar{ 
+height: 20px; 
+width: 0%; 
+} 
+</style> 
+</head> 
+<body> 
+<h2>Loan Approval Prediction System</h2> 
+<div class="container"> 
+<input type="text" placeholder="Name"> 
+<input type="number" id="income" placeholder="Monthly Income"> 
+<input type="number" id="age" placeholder="Age"> 
+<select id="gender"> 
+<option value="">Gender</option> 
+<option>Male</option> 
+<option>Female</option> 
+</select>  
+<select id="location"> 
+<option value="">Location</option> 
+<option>Urban</option> 
+<option>Semi-Urban</option> 
+<option>Rural</option> 
+</select> 
+<select id="employment"> 
+<option value="">Employment</option> 
+<option>Salaried</option> 
+<option>Business</option> 
+</select> 
+<select id="loanType"> 
+<option value="">Loan Type</option> 
+<option>Home</option> 
+<option>Car</option> 
+<option>Personal</option> 
+<option>Education</option> 
+</select> 
+<input type="number" id="credit" placeholder="Credit Score (300-900)"> 
+<button onclick="predictLoan()">Predict</button> 
+<div id="result"></div> 
+<div class="bar-bg"> 
+<div id="bar" class="bar"></div> 
+</div> 
+</div> 
+<script> 
+function predictLoan(){ 
+let income = parseInt(document.getElementById("income").value); 
+let age = parseInt(document.getElementById("age").value); 
+let credit = parseInt(document.getElementById("credit").value); 
+let job = document.getElementById("employment").value; 
+let loanType = document.getElementById("loanType").value; 
+let score = 0; 
+let result = document.getElementById("result"); 
+let bar = document.getElementById("bar"); 
+/* SCORE CALCULATION */ 
+if(income > 50000) score += 30; 
+else if(income > 30000) score += 20; 
+else score += 10; 
+if(credit > 750) score += 30; 
+else if(credit > 650) score += 20; 
+else score += 10; 
+if(job == "Salaried") score += 20; 
+else score += 10; 
+if(age >= 25) score += 10;  
+if(loanType == "Home") score += 10; 
+/* FINAL DECISION */ 
+let decision = ""; 
+let risk = ""; 
+if(score >= 80){ 
+decision = " Approved"; 
+risk = "Low Risk"; 
+bar.style.background = "green"; 
+} 
+else if(score >= 50){ 
+decision = " Approved with Risk"; 
+risk = "Medium Risk"; 
+bar.style.background = "orange"; 
+} 
+else{ 
+decision = " Rejected"; 
+risk = "High Risk"; 
+bar.style.background = "red"; 
+} 
+/* BAR WIDTH */ 
+bar.style.width = score + "%"; 
+/* OUTPUT */ 
+result.innerHTML = 
+"Prediction: " + decision + 
+"<br>Risk Level: " + risk + 
+"<br>Score: " + score + "%"; 
+} 
+</script> 
+</body> 
+</html>
